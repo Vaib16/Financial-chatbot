@@ -1,45 +1,48 @@
-# Prototype Financial Insights Engine (BCG GenAI Job Simulation)
+# Financial Chatbot Prototype (BCG GenAI Job Simulation)
 
-**Summary:** Backend proof-of-concept that extracts and interprets financial data from SEC filings (10-K/10-Q) using Python + pandas and rule-based logic. Includes a minimal Streamlit demo to simulate chatbot-style Q&A.
+Two parts from the BCG GenAI virtual job simulation:
 
-## Features
-- Parse filings into structured tables
-- Compute KPIs (revenue growth, margins, leverage)
-- Rule-based answers with sources
-- Notebooks + images for portfolio
-- Minimal Streamlit demo
+1. **Financial KPI analysis:** pandas analysis of Microsoft, Apple and Tesla financial statement figures over three fiscal years.
+2. **Rule-based chatbot:** answers a fixed set of financial questions from structured data, with a Streamlit front end.
 
-## Project Structure
+## 1. Financial KPI analysis (`notebooks/BCG_GENAI.ipynb`)
+- Combines three years of figures per company: total revenue, net income, total assets, total liabilities and operating cash flow
+- Computes year-on-year growth for each metric, net margin, operating cash-flow margin and leverage (liabilities ÷ assets)
+- Calculates CAGR per company and plots each metric's trend
+
+## 2. Rule-based chatbot (`notebooks/GenAIChatbot.ipynb`, `src/`)
+Answers five predefined questions from a small table of sample figures:
+- What is the total revenue?
+- How has net income changed over the last year?
+- What is the gross margin?
+- What are operating expenses?
+- What is cash on hand?
+
+Anything else gets a fallback reply listing the supported questions. Matching is exact (case-insensitive); there is no NLP.
+
+## Project structure
 ```
 .
 ├── notebooks/
-│   └── BCG_GENAI.ipynb
-├── images/
-│   ├── bcg_genai_pipeline.png
-│   ├── bcg_genai_methodology.png
-│   ├── bcg_genai_insights_bar.png
-│   └── bcg_genai_conclusion_pie.png
+│   ├── BCG_GENAI.ipynb       # KPI analysis
+│   └── GenAIChatbot.ipynb    # chatbot logic, step by step
 ├── src/
-│   └── app.py
-├── requirements.txt
-└── .gitignore
+│   ├── chatbot.py            # chatbot logic as a module
+│   └── app.py                # Streamlit front end
+├── data/                     # place the Excel extracts here (not included)
+└── requirements.txt
 ```
 
 ## Quickstart
 ```bash
-# 1) Create and activate a virtual env (optional but recommended)
 python -m venv .venv
 # Windows: .venv\Scripts\activate
-# macOS/Linux:
 source .venv/bin/activate
-
-# 2) Install deps
 pip install -r requirements.txt
-
-# 3) Run demo app
 streamlit run src/app.py
 ```
 
-## Notes
-- The Streamlit app routes common queries (revenue, margin, debt) to stub functions.
-- Replace stubs with your logic from `notebooks/BCG_GENAI.ipynb`.
+## Limitations and next steps
+- The chatbot uses sample figures; next step is to load the KPI table from the analysis notebook
+- Replace exact matching with intent matching or an LLM for free-text questions
+- Add source references (filing and period) to each answer
